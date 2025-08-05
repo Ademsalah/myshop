@@ -1,7 +1,13 @@
-const sellerRoute = require("express").Router()
+const sellerRoute = require("express").Router();
 
-const {getAllSellers} = require("../controllers/sellerController.js")
+const {
+  getAllSellers,
+  getOneSeller,
+  deleteOneSeller,
+} = require("../controllers/sellerController.js");
+const verifyRole = require("../middlewares/verifyRole.js");
+sellerRoute.get("/seller", verifyRole("admin"), getAllSellers);
+sellerRoute.get("/seller/:id", verifyRole("admin"), getOneSeller);
+sellerRoute.delete("/seller/:id", verifyRole("admin"), deleteOneSeller);
 
-sellerRoute.get("/seller",getAllSellers)
-
-module.exports = sellerRoute
+module.exports = sellerRoute;

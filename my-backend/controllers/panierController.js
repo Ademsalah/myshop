@@ -22,7 +22,7 @@ module.exports = {
       .catch((err) => console.error(err));
   },
   remove: (req, res) => {
-    db.Panier.destroy({ where: { productId: req.params.producyodd } })
+    db.Panier.destroy({ where: { productId: req.params.productId } })
       .then(() => {
         res.sendStatus(200);
       })
